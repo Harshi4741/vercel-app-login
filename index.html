@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>VERCEL</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f2f2f2;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+    .box {
+        background: white;
+        padding: 25px;
+        width: 300px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+    h2 {
+        text-align: center;
+        margin-bottom: 15px;
+    }
+    input, button {
+        width: 100%;
+        padding: 8px;
+        margin: 6px 0;
+    }
+    button {
+        background: #0070f3;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+    button:hover {
+        background: #0059c1;
+    }
+    p {
+        text-align: center;
+        font-size: 14px;
+    }
+    a {
+        cursor: pointer;
+        color: #0070f3;
+    }
+</style>
+</head>
+<body>
+
+<div class="box" id="loginBox">
+    <h2>VERCEL Login</h2>
+    <input type="text" id="loginUser" placeholder="Username">
+    <input type="password" id="loginPass" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <p>Don't have an account? <a onclick="showSignup()">Sign up</a></p>
+</div>
+
+<div class="box" id="signupBox" style="display:none;">
+    <h2>VERCEL Signup</h2>
+    <input type="text" id="fname" placeholder="First Name">
+    <input type="text" id="lname" placeholder="Last Name">
+    <input type="password" id="pass" placeholder="Password">
+    <input type="password" id="repass" placeholder="Re-enter Password">
+    <button onclick="register()">Register</button>
+</div>
+
+<script>
+    function showSignup() {
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("signupBox").style.display = "block";
+    }
+    
+    function register() {
+        let fname = document.getElementById("fname").value;
+        let lname = document.getElementById("lname").value;
+        let password = document.getElementById("pass").value;
+        let repassword = document.getElementById("repass").value;
+    
+        let pattern = /^(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*]).{8,}$/;
+    
+        if (!pattern.test(password)) {
+            alert("Password must contain at least 8 characters, one capital letter, one number, and one special character");
+            return;
+        }
+    
+        if (password !== repassword) {
+            alert("Passwords do not match");
+            return;
+        }
+    
+        localStorage.setItem("username", fname);
+        localStorage.setItem("password", password);
+    
+        // Blank page after registration
+        document.body.innerHTML = "";
+    }
+    
+    function login() {
+        let user = document.getElementById("loginUser").value;
+        let pass = document.getElementById("loginPass").value;
+    
+        let storedUser = localStorage.getItem("username");
+        let storedPass = localStorage.getItem("password");
+    
+        if (user === storedUser && pass === storedPass) {
+            alert("Login successful");
+        } else {
+            alert("Invalid login. Please sign up first.");
+        }
+    }
+    </script>
+    
+
+</body>
+</html>
